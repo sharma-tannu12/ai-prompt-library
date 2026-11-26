@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptVault | Curated AI Prompt Library</title>
+  <style>
+    /* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #2563eb;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #475569;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #2563eb;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 72px 0;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #bfdbfe;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 2.35rem;
+  max-width: 750px;
+  margin: 0 auto 16px;
+  line-height: 1.25;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Category Sections */
+.category-section {
+  padding: 56px 0 16px;
+}
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: 1.55rem;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.section-header p {
+  color: #64748b;
+  font-size: 0.98rem;
+}
+
+/* Card Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+.prompt-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prompt-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.tag-blue {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.tag-purple {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.tag-green {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.tool {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.prompt-card h3 {
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 14px;
+}
+
+.prompt-box {
+  background-color: #f1f5f9;
+  border-left: 3px solid #2563eb;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.83rem;
+  color: #334155;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Tips Section */
+.tips-section {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 32px;
+  margin: 56px 0;
+}
+
+.tips-section h2 {
+  font-size: 1.4rem;
+  color: #0f172a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.tip-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.tip-box strong {
+  display: block;
+  color: #2563eb;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.tip-box p {
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+/* Footer */
+.footer {
+  background-color: #0f172a;
+  color: #94a3b8;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+.footer strong {
+  color: #ffffff;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">Prompt<span>Vault</span></a>
+      <nav class="nav-links">
+        <a href="#coding">Coding</a>
+        <a href="#study">Study & Notes</a>
+        <a href="#career">Career & Resume</a>
+        <a href="#tips">Prompt Tips</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge">Pure HTML5 & CSS3 • Generative AI Resource</span>
+      <h1>Curated AI Prompt Library for Students & Developers</h1>
+      <p>
+        A structured collection of tested, reusable prompt templates designed to speed up
+        coding, exam revision, research, and professional writing.
+      </p>
+      <div class="hero-buttons">
+        <a href="#coding" class="btn btn-primary">Explore Prompts</a>
+        <a href="#tips" class="btn btn-secondary">Prompting Guide</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Category 1: Coding & Debugging -->
+    <section id="coding" class="category-section">
+      <div class="section-header">
+        <h2>1. Coding & Debugging Prompts</h2>
+        <p>Structured prompts for understanding concepts, debugging errors, and writing clean code.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tag tag-blue">Debugging</span>
+            <span class="tool">ChatGPT / Claude</span>
+          </div>
+          <h3>Step-by-Step Error Explainer</h3>
+          <p class="card-desc">Finds bugs without just giving the answer, helping you learn the root cause.</p>
+          <pre class="prompt-box">Act as a senior software mentor. Here is my [C++ / Python] code and the error message I am getting. 
+1. Explain why this error happens in simple terms.
+2. Point out the exact line causing the issue.
+3. Show the corrected code with brief comments.</pre>
+        </article>
+
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tag tag-blue">Web Dev</span>
+            <span class="tool">ChatGPT / Claude</span>
+          </div>
+          <h3>Responsive CSS Layout Reviewer</h3>
+          <p class="card-desc">Improves HTML/CSS structure and fixes mobile alignment issues.</p>
+          <pre class="prompt-box">Review my HTML5 and CSS3 code below. Suggest cleaner semantic tags, improve responsiveness for mobile screens (under 768px), and explain any Flexbox or Grid improvements clearly.</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- Category 2: Study & Exam Prep -->
+    <section id="study" class="category-section">
+      <div class="section-header">
+        <h2>2. Study & Exam Revision Prompts</h2>
+        <p>Turn dense lecture notes and technical topics into clear summaries and self-tests.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tag tag-purple">Concept Clarity</span>
+            <span class="tool">ChatGPT / Claude</span>
+          </div>
+          <h3>Feynman Technique Simplifier</h3>
+          <p class="card-desc">Breaks down complex Computer Science & AI topics into beginner-friendly analogies.</p>
+          <pre class="prompt-box">Explain [Topic Name] to a first-year Computer Science undergraduate. Start with a real-world analogy, then explain the core technical working in 5 bullet points, and end with 2 common misconceptions.</pre>
+        </article>
+
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tag tag-purple">Self-Testing</span>
+            <span class="tool">ChatGPT / Claude</span>
+          </div>
+          <h3>Quick Revision Quiz Generator</h3>
+          <p class="card-desc">Creates instant multiple-choice practice questions from your class notes.</p>
+          <pre class="prompt-box">Based on the notes pasted below, create 5 multiple-choice questions ranging from easy to medium difficulty. Do not show the answers immediately—list all answers with brief explanations at the very end.</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- Category 3: Career & Resume -->
+    <section id="career" class="category-section">
+      <div class="section-header">
+        <h2>3. Career & Communication Prompts</h2>
+        <p>Craft clear project descriptions, emails, and interview preparation outlines.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tag tag-green">Resume</span>
+            <span class="tool">ChatGPT / Claude</span>
+          </div>
+          <h3>Action-Verb Bullet Polisher</h3>
+          <p class="card-desc">Rewrites basic project descriptions into crisp, honest resume bullet points.</p>
+          <pre class="prompt-box">Rewrite these project notes into 3 concise resume bullet points for a B.Tech CSE student. Start each bullet with a strong action verb, highlight the exact tools used, and keep the tone honest and clear.</pre>
+        </article>
+
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tag tag-green">Interview Prep</span>
+            <span class="tool">ChatGPT / Claude</span>
+          </div>
+          <h3>Project Viva & Mock Questions</h3>
+          <p class="card-desc">Prepares you for follow-up questions about the projects listed on your resume.</p>
+          <pre class="prompt-box">I built a project using [HTML5, CSS3, and Prompt Engineering]. Ask me 6 realistic interview questions a recruiter might ask about my design choices, challenges faced, and how the code works.</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- Prompt Engineering Framework Section -->
+    <section id="tips" class="tips-section">
+      <h2>4-Part Prompt Structure Used in This Hub</h2>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <strong>1. Role</strong>
+          <p>Tell the AI who to act as (e.g., <em>"Act as a senior mentor"</em>).</p>
+        </div>
+        <div class="tip-box">
+          <strong>2. Context</strong>
+          <p>Specify your level and goal (e.g., <em>"First-year B.Tech CSE student"</em>).</p>
+        </div>
+        <div class="tip-box">
+          <strong>3. Task</strong>
+          <p>Give clear, numbered instructions on what to generate.</p>
+        </div>
+        <div class="tip-box">
+          <strong>4. Format</strong>
+          <p>Define the exact output style (bullets, table, or commented code).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Designed & Built by <strong>Tannu Sharma</strong> • HTML5 & CSS3 Project</p>
+    </div>
+  </footer>
+
+</body>
+</html>
